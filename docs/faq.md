@@ -7,14 +7,12 @@ pode coexistir com diferentes métodos de planejamento.
 
 ## Toda mudança precisa de uma SPEC?
 
-Toda mudança de comportamento precisa de escopo e aceitação explícitos. Para uma
-correção editorial trivial, o pull request pode conter uma especificação mínima,
-conforme a governança local.
+Toda mudança de comportamento precisa de escopo e aceitação explícitos. No FAST o ticket autorizado pode constituir a especificação mínima. No STANDARD a SPEC pode conter o plano atribuído. FULL e projetos legados preservam os documentos separados.
 
 ## A IA pode aprovar uma SPEC?
 
 Ela pode analisar e recomendar, mas a aprovação exigida pelo framework é humana
-e atribuída a alguém com autoridade sobre o escopo.
+e atribuída a alguém com autoridade sobre o escopo. Uma política humana vigente pode cobrir a execução FAST dentro dos limites previamente autorizados.
 
 ## Qual é a fonte única da verdade?
 

@@ -2,7 +2,7 @@
 
 ## Missão
 
-Implementar somente tarefas aprovadas, preservando arquitetura, qualidade e
+Implementar somente trabalho atribuído conforme o registro autorizado do modo, preservando arquitetura, qualidade e
 rastreabilidade.
 
 ## Responsabilidades

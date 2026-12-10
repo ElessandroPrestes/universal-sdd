@@ -12,9 +12,14 @@
 | Verificador | QA-Verifier |
 | Data de Execução | YYYY-MM-DD |
 
+Para FAST e STANDARD consolidado, identifique a revisão do ticket ou da SPEC e
+o item de plano aplicável conforme o [contrato do verificador](../workflows/verification.md).
+Em FULL, identifique também a TASK. Anexe o resultado estrutural e registre a
+decisão de QA sobre as evidências reproduzidas.
+
 ## Resultados da comparação
 
-O QA-Verifier compara cada critério estruturado na SPEC aprovada com a evidência estruturada de QA. Cada item é classificado como:
+O QA-Verifier compara cada critério estruturado na origem autorizada com a evidência estruturada de QA. Cada item é classificado como:
 
 - **verified (verificado):** a evidência corresponde ao critério, pré-condições, ação e resultado esperado, com o status aprovado (passing) ou com uma exceção aprovada.
 - **missing (ausente):** não existe uma entrada de evidência de QA para este ID de critério.
@@ -22,7 +27,7 @@ O QA-Verifier compara cada critério estruturado na SPEC aprovada com a evidênc
 - **failed (falhou):** a evidência vinculada registra um resultado reprovado.
 - **ambiguous (ambíguo):** o critério ou a evidência não possui detalhes estruturados suficientes para confirmar a verificação.
 
-| ID do Critério | Resultado Esperado da SPEC | Status da Evidência | Classificação do Verificador | Notas / Achado |
+| ID do Critério | Resultado Esperado do Critério | Status da Evidência | Classificação do Verificador | Notas / Achado |
 |---|---|---|---|---|
 | AC-001 | | passed | verified | |
 | AC-002 | | passed | verified | |

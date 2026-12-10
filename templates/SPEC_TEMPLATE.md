@@ -87,3 +87,7 @@ Resuma componentes afetados, APIs, schemas, migrações, feature flags, dependê
 | Design | | Approved / Rejected / N/A | | |
 | Engenharia | | Approved / Rejected | | |
 | QA | | Ready / Not ready | | |
+
+## Plano consolidado no STANDARD
+
+Quando o projeto adotar STANDARD, acrescente Mode = STANDARD à tabela de metadados. Para cada critério, inclua no próprio bloco YAML os campos plan_item (identificador estável) e assigned_to (responsável). Registre para cada item os passos, dependências e evidência prevista. Preserve a revisão aprovada e use o vínculo definido no [Portão 3](../workflows/verification.md).

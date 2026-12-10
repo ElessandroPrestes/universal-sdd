@@ -26,13 +26,13 @@ Um esclarecimento simples (lightweight clarification) não cria uma versão da S
 
 ## Referências obrigatórias
 
-Novos artefatos usam os templates em letras maiúsculas em `templates/`. Os templates legados em minúsculas permanecem disponíveis para adoção compatível.
+Para trabalho baseado em arquivos de SPEC e TASK, novos artefatos usam os templates em letras maiúsculas em `templates/`. Os templates legados em minúsculas permanecem disponíveis para adoção compatível.
 
 | Artefato | Conteúdo obrigatório de `Refs:` |
 |---|---|
 | SPEC | Referências de descoberta, de design e de ADRs aplicáveis; registre `N/A — <motivo>` quando uma atividade anterior (upstream) não se aplicar. |
 | TASK | O identificador exato da SPEC aprovada, IDs de critérios de aceitação aplicáveis e ADRs aplicáveis. |
-| Artefato de QA ou revisão | Os identificadores de SPEC e TASK que ele verifica, usando as linhas `Spec-Ref:` e `Task-Ref:` quando não existe tabela de metadados. |
+| QA ou revisão de trabalho com TASK separada | Os identificadores de SPEC e TASK que ele verifica, usando as linhas `Spec-Ref:` e `Task-Ref:` quando não existe tabela de metadados. |
 
 As referências devem ser explícitas. Uma referência ausente, malformada ou não solucionável é uma lacuna (gap) de rastreabilidade a ser registrada e resolvida; nem uma pessoa nem um script pode inferir o link pretendido a partir de textos em prosa ou nomes de arquivos correspondentes.
 
@@ -64,6 +64,12 @@ Gere a matriz do repositório a partir de sua raiz com:
 python3 scripts/generate_traceability.py
 ```
 
-A saída padrão (default) é `docs/traceability-matrix.md`. Ela lista cada SPEC descoberta, TAREFAS vinculadas, commits cujos trailers referenciam a SPEC ou a TAREFA vinculada, e registros vinculados de QA/revisão. Ela também lista lacunas, como uma TAREFA sem uma SPEC existente ou uma SPEC sem uma referência de TAREFA ou commit. O gerador lê apenas as pastas `specs/`, `tasks/`, `reviews/` e o histórico do Git; ele não edita os artefatos de origem nem o histórico do Git. Use `--output <path>` para escrever uma matriz diferente.
+A saída padrão (default) é `docs/traceability-matrix.md`. Ela lista cada SPEC descoberta, TAREFAS vinculadas, commits cujos trailers referenciam a SPEC ou a TAREFA vinculada, e registros vinculados de QA/revisão. Ela também lista lacunas, como uma TAREFA sem uma SPEC existente ou uma SPEC sem uma referência de TAREFA ou commit. O gerador consulta `specs/`, `tasks/`, `reviews/`, as origens locais explicitamente vinculadas e o histórico do Git; ele não edita os artefatos de origem nem o histórico do Git. Use `--output <path>` para escrever uma matriz diferente.
 
 Markdown é o formato padrão porque pode ser revisado em qualquer repositório. O script de origem contém as regras de extração determinísticas, para que os adotantes possam converter o resultado em outro formato de relatório sem alterar os registros de origem.
+
+## Vínculos nos modos adaptativos
+
+No FAST, a origem da evidência é a revisão autorizada do ticket. No STANDARD consolidado, é a revisão da SPEC e seu item de plano atribuído. A identidade de cada critério é local à origem. No FULL e em projetos que usam TASK separada, os trailers e identificadores existentes continuam válidos. Para nova evidência mecanizada, preencha o [contrato por atribuição](../workflows/verification.md).
+
+O gerador lê as evidências com metadado `Mode` em `reviews/` e resolve arquivo local, ID, digest, atribuição e IDs de critério. Ele exibe lacunas para uma fonte alterada, um vínculo indisponível e uma cobertura divergente. A coluna de critérios vinculados informa a cobertura estrutural. A decisão de qualidade permanece no relatório de QA. O processamento adaptativo usa PyYAML 6.x, também usado pelo verificador. Históricos que usam apenas SPEC/TASK continuam disponíveis com a biblioteca padrão do Python.

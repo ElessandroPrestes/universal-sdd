@@ -96,3 +96,7 @@
 | Item | Motivo | Reavaliar quando |
 |---|---|---|
 | | | |
+
+## Política de autonomia
+
+Registre adesão, autoridade, revisão, vigência, escopo, ações permitidas, critérios, gates e gatilhos de interrupção conforme [governança](../docs/governance.md).

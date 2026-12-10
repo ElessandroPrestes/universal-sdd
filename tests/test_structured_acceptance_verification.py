@@ -30,8 +30,8 @@ class StructuredAcceptanceVerificationTests(unittest.TestCase):
     def test_open_verifier_findings_block_code_review(self):
         gates = QUALITY_GATES.read_text(encoding="utf-8")
         workflow = FEATURE_WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn("block Code Review", gates)
-        self.assertIn("before independent\nreviews", workflow)
+        self.assertIn("bloqueiam a Revisão de Código", gates)
+        self.assertIn("antes de análises (reviews) independentes", workflow)
         self.assertIn("blocking Gate 3 finding", VERIFICATION_WORKFLOW.read_text(encoding="utf-8"))
 
 

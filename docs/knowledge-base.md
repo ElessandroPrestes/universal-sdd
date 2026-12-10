@@ -32,3 +32,5 @@ podem compor esse estado sem substituir regras normativas.
 Toda entrada deve declarar origem, responsável, data de revisão, aplicabilidade
 e links para fontes. Hipóteses devem ser identificadas. Conteúdo obsoleto deve
 ser atualizado ou marcado como superseded; não deve desaparecer sem histórico.
+
+O [índice incremental e a retomada](context-budget.md) sinalizam quais fontes mudaram. Atualize o módulo editorial afetado quando a mudança alterar um fato durável.

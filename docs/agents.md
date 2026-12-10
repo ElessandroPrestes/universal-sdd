@@ -33,3 +33,5 @@ identificável nos artefatos produzidos.
 - Falta de informação relevante produz pergunta ou risco registrado, não invenção.
 
 O protocolo comum de entrada e encerramento está em `AGENTS.md`.
+
+Selecione especialistas pelo risco concreto. Encaminhe objetivo, atribuição, revisão-base, critérios, caminhos e evidências. Reaproveite o checkpoint e dispense nova classificação enquanto os dados de entrada forem válidos. Na falta de revisor independente, execute verificações determinísticas e registre o gate pendente para decisão independente.

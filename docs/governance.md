@@ -15,6 +15,12 @@ decisão, revisão do artefato e data.
 Silêncio, ausência de comentário e saída gerada por IA não equivalem a aprovação
 humana.
 
+## Autonomia delegada
+
+Uma política aprovada identifica responsável e autoridade, revisão, operações permitidas, módulos ou caminhos, classes de risco, critérios, gates, vigência e condições de interrupção. Na ausência dessa autorização, obtenha decisão específica antes de executar. Proteja a política, o registro autorizado e as verificações em branch protegida ou controle equivalente do adotante. Valide o diff contra a revisão aprovada. O executor não pode ampliar a própria permissão.
+
+Descoberta de escopo adicional suspende a operação afetada. Registre o impacto e siga a mudança de escopo. No FAST, versione o ticket e obtenha autorização aplicável. Se o risco subir, migre para o registro do novo modo antes de continuar. Exceções, publicação, produção e rollback dependem das autoridades correspondentes.
+
 ## Mudanças no framework
 
 Mudanças normativas devem incluir:

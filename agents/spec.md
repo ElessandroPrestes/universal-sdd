@@ -20,4 +20,4 @@ Transformar um problema aprovado em um contrato implementável e verificável.
 
 ## Conclusão
 
-A SPEC baseada em `templates/spec.md` está completa, testável e humanamente aprovada.
+A SPEC baseada em `templates/SPEC_TEMPLATE.md` está completa, testável e humanamente aprovada.

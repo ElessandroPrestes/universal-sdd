@@ -12,7 +12,7 @@
 
 ## Experiência e acessibilidade
 
-Alterações voltadas ao usuário seguem o arquivo `workflows/feature.md`, incluindo descoberta, aprovação de design, especificação acessível, revisão de design e evidências rastreáveis.
+Alterações voltadas ao usuário seguem o modo ativo em `docs/workflows.md`, incluindo descoberta, aprovação de design, especificação acessível, revisão de design e evidências rastreáveis.
 O framework não possui interface gráfica ou implementação de tokens de design.
 
 Os adotantes usam `standards/ux-ui.md`, `standards/design-system.md` e `standards/accessibility.md`. O framework recomenda WCAG 2.2 Nível AA como um padrão (default) para projetos da web; os adotantes declaram seu alvo, cobertura, ferramentas e matriz de tecnologia assistiva.
@@ -25,8 +25,4 @@ A documentação e as evidências não devem expor segredos, credenciais, dados 
 
 ## Entrega e limitações
 
-O framework não tem um processo de CI/CD ou implantação (deployment). Os consumidores o copiam ou adaptam e conectam portões de qualidade à sua automação.
-
-- Perfis de tecnologia (Technology profiles) e inicialização (bootstrapping) automática estão planejados, não implementados.
-- Ainda não há validação automatizada de links Markdown ou esquema (schema).
-- A API da documentação pode mudar antes da versão 1.0.
+A CI versionada executa as verificações do repositório. O adotante define proteção de branches, implantação, integração de sinais e autoridade em produção. O contrato de observação está em `workflows/post-release.md`. Perfis por tecnologia e provisionamento automático de um projeto seguem planejados.

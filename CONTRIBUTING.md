@@ -37,3 +37,5 @@ próprio pull request, desde que não alterem uma regra normativa.
 Inclua comportamento atual, comportamento esperado, documentos afetados,
 impacto e uma proposta de validação. Vulnerabilidades não devem ser divulgadas
 publicamente antes de existir um canal de segurança documentado pelo projeto.
+
+Mudanças normativas neste framework continuam sujeitas à aprovação dos mantenedores. Para adoção por modo e evidência mínima de um ticket, consulte [workflows](docs/workflows.md).

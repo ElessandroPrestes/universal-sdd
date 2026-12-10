@@ -1,61 +1,14 @@
-# Primeiros passos
+# Primeiros passos e migração
 
-Este guia descreve a adoção mínima do Universal SDD em um projeto existente.
+1. Consulte [AGENTS.md](../AGENTS.md). Em projeto novo, comece pelo problema, Research, Discovery e Design Doc. Em projeto existente, use o [bootstrap](bootstrapping.md) e registre fatos, módulos, comandos, riscos e autoridades no PROJECT.md.
+2. Preserve as regras locais e registre a escolha entre o workflow vigente e a [seleção adaptativa](workflows.md). Defina quem aprova cada operação e os limites da [política de autonomia](governance.md). A primeira mudança já precisa de critérios e autorização.
+3. Abra a [skill](../skills/universal-sdd/SKILL.md) ou siga suas referências manualmente. Pratique com uma correção reversível. Registre a revisão do ticket, o plano, os caminhos e o teste de regressão.
+4. Execute as ferramentas da stack e confira o [Portão 3](../workflows/verification.md). Registre evidência, revisão e autorização própria de distribuição.
 
-## 1. Instale a estrutura
+## Adoção em projeto existente
 
-Copie os arquivos do framework preservando os diretórios. Não substitua
-instruções locais válidas sem revisar o impacto. O framework pode coexistir com
-documentação existente durante a migração.
+Mantenha PROJECT.md monolítico e os caminhos, SPECs, TASKs, reviews e trailers anteriores. Registre o commit de referência e valide a matriz com `python3 scripts/generate_traceability.py`. Termine trabalhos em curso sob a autorização original. Pilote os modos em demandas novas e compare evidências, revisões e gates antes de ampliar a política. Para voltar, retire a adesão adaptativa no projeto, use o workflow de funcionalidade para novas demandas e preserve tickets, critérios e entregas já registrados.
 
-## 2. Faça o discovery do repositório
+## Ferramentas locais
 
-Mapeie apenas fatos observáveis:
-
-- objetivo e domínio do produto;
-- linguagens, frameworks e versões;
-- arquitetura, módulos e integrações;
-- comandos de build, teste, lint e execução;
-- ambientes, configuração e implantação;
-- padrões de código, segurança, dados e interface;
-- riscos, lacunas e decisões ainda não documentadas.
-
-Não trate uma inferência como fato. Registre origem, confiança e perguntas em
-aberto.
-
-## 3. Gere o estado inicial
-
-Use `templates/project.md` para criar ou revisar `PROJECT.md`. O documento deve
-descrever o estado real do projeto, não o estado desejado. Valide-o com pessoas
-responsáveis pelas áreas afetadas.
-
-## 4. Escolha o workflow e o perfil
-
-Use `workflows/feature.md` como fluxo padrão. Registre em `PROJECT.md` qualquer
-adaptação necessária. Perfis em `profiles/` podem adicionar regras específicas,
-mas não remover gates sem uma exceção aprovada.
-
-## 5. Preencha a base de conhecimento
-
-Registre convenções e contexto reutilizável em `knowledge/`. Decisões
-arquiteturais pertencem a `adr/`; requisitos de uma mudança pertencem a
-`specs/`. Consulte `docs/knowledge-base.md` para não duplicar responsabilidades.
-
-## 6. Inicie a primeira mudança
-
-1. Faça discovery proporcional ao risco.
-2. Registre uma SPEC a partir de `templates/spec.md`.
-3. Obtenha aprovação humana explícita.
-4. Divida o escopo em TASKs com `templates/task.md`.
-5. Implemente somente as TASKs aprovadas.
-6. Execute testes e revisões aplicáveis.
-7. Registre evidências, decisão de release e documentação final.
-
-## Checklist mínimo de adoção
-
-- [ ] `PROJECT.md` representa o estado atual e foi revisado.
-- [ ] Pessoas e agentes conhecem `AGENTS.md`.
-- [ ] O workflow ativo e seus aprovadores estão definidos.
-- [ ] Comandos verificáveis e ambientes estão documentados.
-- [ ] Segurança, testes e quality gates têm responsáveis.
-- [ ] A primeira implementação aguarda uma SPEC aprovada.
+O protocolo pode ser seguido em Markdown. Para as automações deste repositório use Python 3.10 ou superior, Git e PyYAML para os contratos YAML. A partir da raiz, rode `python3 -m unittest discover -s tests` e `python3 scripts/check_repository.py`. A configuração de CI executa esses comandos em pull requests. A proteção de branch e a exigência do check são configuradas pelo mantenedor no serviço Git.

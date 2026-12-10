@@ -7,6 +7,7 @@ import argparse
 import os
 import re
 import subprocess
+from urllib.parse import quote
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -41,12 +42,12 @@ class TraceabilityData:
 
 
 def markdown_files(directory: Path) -> Iterable[Path]:
-    if not directory.is_dir():
+    if not directory.is_dir() or directory.is_symlink():
         return []
     return sorted(
         path
         for path in directory.rglob("*.md")
-        if path.is_file() and path.name.casefold() != "readme.md"
+        if not path.is_symlink() and path.is_file() and path.name.casefold() != "readme.md"
     )
 
 
@@ -67,12 +68,16 @@ def collect_artifacts(directory: Path, pattern: re.Pattern[str], kind: str) -> l
     artifacts = []
     for path in markdown_files(directory):
         content = path.read_text(encoding="utf-8")
-        identifier = first_identifier(pattern, content)
+        identifier = first_identifier(pattern, metadata_value(content, ("ID",)))
         if kind == "review":
             identifier = path.name
         if not identifier:
             continue
-        references = tuple(sorted(set(SPEC_PATTERN.findall(content) + TASK_PATTERN.findall(content))))
+        fields = [v for k, v in METADATA_ROW.findall(content)
+                  if k.casefold() in {"refs:", "spec", "task", "spec/task", "source-id", "tarefa (task)"}]
+        fields.extend(re.findall(r"^(?:Spec-Ref|Task-Ref): (.+)$", content, re.M))
+        declared = " ".join(fields)
+        references = tuple(sorted(set(SPEC_PATTERN.findall(declared) + TASK_PATTERN.findall(declared))))
         artifacts.append(
             Artifact(
                 identifier=identifier,
@@ -85,7 +90,7 @@ def collect_artifacts(directory: Path, pattern: re.Pattern[str], kind: str) -> l
 
 
 def git_commits(root: Path) -> list[Commit]:
-    command = ["git", "-C", str(root), "log", "--format=%H%x1f%s%x1f%b%x1e"]
+    command = ["git", "-C", str(root), "log", "--format=%H%x1f%s%x1f%(trailers:only,unfold)%x1e"]
     completed = subprocess.run(command, capture_output=True, text=True, check=False)
     if completed.returncode != 0:
         message = completed.stderr.strip() or "Git history is unavailable."
@@ -95,9 +100,14 @@ def git_commits(root: Path) -> list[Commit]:
     for record in completed.stdout.split("\x1e"):
         if not record.strip():
             continue
-        sha, subject, body = record.split("\x1f", maxsplit=2)
-        references = tuple(sorted(set(SPEC_PATTERN.findall(body) + TASK_PATTERN.findall(body))))
-        commits.append(Commit(sha=sha, subject=subject, references=references))
+        sha, subject, body = record.lstrip("\r\n").split("\x1f", maxsplit=2)
+        references = []
+        for line in body.splitlines():
+            key, _, value = line.partition(": ")
+            if ((key == "Spec-Ref" and SPEC_PATTERN.fullmatch(value))
+                    or (key == "Task-Ref" and TASK_PATTERN.fullmatch(value))):
+                references.append(value)
+        commits.append(Commit(sha=sha, subject=subject, references=tuple(references)))
     return commits
 
 
@@ -112,7 +122,7 @@ def collect_data(root: Path) -> TraceabilityData:
 
 def relative_link(root: Path, target: Path, label: str) -> str:
     relative_target = os.path.relpath(target, start=root / "docs")
-    return f"[{label}]({Path(relative_target).as_posix()})"
+    return f"[{label}]({quote(Path(relative_target).as_posix())})"
 
 
 def task_spec_reference(task: Artifact) -> str | None:
@@ -137,7 +147,54 @@ def display_commits(commits: Sequence[Commit]) -> str:
     return "<br>".join(f"`{commit.sha[:8]}` {commit.subject}" for commit in commits)
 
 
+def adaptive_links(root: Path, reviews: Sequence[Artifact]):
+    lines = []
+    gaps = []
+    pending_by_source = {}
+    adaptive_reviews = set()
+    consolidated = set()
+    for review in reviews:
+        document = review.path.read_text(encoding="utf-8")
+        if metadata_value(document, ("Mode",)) == "Not recorded":
+            continue
+        if not adaptive_reviews:
+            lines.extend(["", "## Vínculos de evidência por atribuição", "",
+                          "| Origem | Atribuição | Critérios vinculados | Evidência |", "|---|---|---|---|"])
+        adaptive_reviews.add(review.path)
+        # Só o caminho adaptativo precisa do leitor dos registros YAML.
+        from verify_evidence import ContractError, field, local_file, resolve, records
+        import yaml
+
+        try:
+            criteria = resolve(root, document, field(document, "Revision"), metadata_value(document, ("Task-Revision",)))
+            evidence = records(document, "criterion_id")
+            source = field(document, "Source-ID")
+            mode = field(document, "Mode")
+            source_path = local_file(root, field(document, "Source"))
+            if mode == "STANDARD":
+                consolidated.add(source)
+                if source_path not in pending_by_source:
+                    pending_by_source[source_path] = set(records(source_path.read_text(encoding="utf-8"), "id"))
+                pending_by_source[source_path].difference_update(criteria.keys() & evidence.keys())
+            item = {"FAST": source, "STANDARD": metadata_value(document, ("Item",)),
+                    "FULL": metadata_value(document, ("TASK",))}[mode]
+            linked = sorted(criteria.keys() & evidence.keys())
+            if criteria.keys() != evidence.keys():
+                gaps.append(f"- `{review.path.relative_to(root)}` tem critérios ausentes ou sem atribuição.")
+            link = relative_link(root, source_path, source)
+            lines.append(f"| {link} | {mode} {item} | {', '.join(linked) or '—'} | "
+                         f"{relative_link(root, review.path, review.path.name)} |")
+        except (OSError, ContractError, UnicodeError, RecursionError, yaml.YAMLError) as error:
+            gaps.append(f"- `{review.path.relative_to(root)}` contém vínculo inválido ({type(error).__name__}).")
+
+    for source_path, pending in pending_by_source.items():
+        if pending:
+            gaps.append(f"- `{source_path.relative_to(root)}` tem critérios sem evidência vinculada: {', '.join(sorted(pending))}.")
+    return lines, gaps, adaptive_reviews, consolidated
+
+
 def render_matrix(root: Path, data: TraceabilityData) -> str:
+    adaptive_lines, gaps, adaptive_reviews, consolidated = adaptive_links(root, data.reviews)
     task_by_spec: dict[str, list[Artifact]] = {}
     for task in data.tasks:
         spec_reference = task_spec_reference(task)
@@ -163,7 +220,8 @@ def render_matrix(root: Path, data: TraceabilityData) -> str:
         linked_reviews = [
             review
             for review in data.reviews
-            if spec.identifier in review.references or bool(task_ids.intersection(review.references))
+            if review.path not in adaptive_reviews
+            and (spec.identifier in review.references or bool(task_ids.intersection(review.references)))
         ]
         lines.append(
             "| {spec} | {status} | {tasks} | {commits} | {reviews} |".format(
@@ -175,11 +233,11 @@ def render_matrix(root: Path, data: TraceabilityData) -> str:
             )
         )
 
+    lines.extend(adaptive_lines)
     lines.extend(["", "## Lacunas de rastreabilidade (Traceability gaps)", ""])
-    gaps = []
     spec_ids = {spec.identifier for spec in data.specs}
     for spec in data.specs:
-        if not task_by_spec.get(spec.identifier):
+        if not task_by_spec.get(spec.identifier) and spec.identifier not in consolidated:
             gaps.append(f"- `{spec.identifier}` não possui TASK vinculada.")
     for task in data.tasks:
         spec_reference = task_spec_reference(task)
@@ -190,7 +248,7 @@ def render_matrix(root: Path, data: TraceabilityData) -> str:
         elif not any(task.identifier in commit.references for commit in data.commits):
             gaps.append(f"- `{task.identifier}` não possui commit com `Task-Ref: {task.identifier}`.")
     for review in data.reviews:
-        if not review.references:
+        if not review.references and review.path not in adaptive_reviews:
             gaps.append(f"- `{review.path.relative_to(root)}` não possui referência de SPEC ou TASK.")
 
     lines.extend(gaps or ["- Nenhuma detectada nos artefatos verificados."])

@@ -19,6 +19,6 @@ Seu resultado pretendido é que os requisitos aprovados se tornem implementaçõ
 ## Restrições operacionais
 
 - Versão documentada: rascunho de desenvolvimento anterior à 1.0; status: desenvolvimento ativo.
-- Tempo de execução (Runtime): nenhum; este projeto consiste em documentação Markdown.
-- Dependências: nenhuma.
+- Tempo de execução (Runtime): o protocolo usa Markdown. As automações locais usam Git e Python.
+- Dependência opcional do verificador YAML: PyYAML.
 - Nenhuma linguagem de programação, framework de aplicação, comportamento de fornecedor de IA, design, rastreamento de problemas, gerenciamento de testes ou fornecedor de CI (Integração Contínua) é obrigatório.

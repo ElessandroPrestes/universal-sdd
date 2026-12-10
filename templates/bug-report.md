@@ -66,3 +66,7 @@ Anexe (link) logs, rastreamentos (traces), requisições/respostas, capturas de 
 - Ambiente de verificação e evidências:
 - Verificado por/data:
 - Notas de encerramento:
+
+## Uso como ticket FAST
+
+Ao usar este relatório como especificação mínima, acrescente à tabela de metadados Mode = FAST, Objective, Scope e Authorization. Registre revisão, plano curto, responsável e critério estruturado no [formato da SPEC](SPEC_TEMPLATE.md). Para o Portão 3 mecanizado, preserve a revisão autorizada com Status = Approved e mantenha o andamento operacional no checkpoint. Veja o [contrato de evidências](../workflows/verification.md).

@@ -8,6 +8,12 @@ Semantic Versioning a partir da estabilização da API documental.
 
 ### Adicionado
 
+- Eficiência como requisito não funcional: agente único por padrão, modelo proporcional, execução por unidade sem franquia observável e avaliação local de limites operacionais e saldo informado no utilitário de orçamento.
+- Modos FAST, STANDARD e FULL por adesão, skill universal e política de autonomia da ADR-001.
+- Classificação local, índice incremental, checkpoint, avaliação de orçamento e comparação estruturada de evidências. Configuração de CI para validar o framework.
+- Contrato pós-release, avaliação de eficiência e migração com preservação das referências históricas.
+
+
 - Estrutura operacional do framework com entradas para agentes de IA.
 - Documentação modular de adoção, arquitetura, agentes, workflows e governança.
 - Contratos dos papéis centrais do ciclo SDD.

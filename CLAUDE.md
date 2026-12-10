@@ -1,7 +1,3 @@
 # Entrada para Claude
 
-Leia primeiro `PROJECT.md` e `AGENTS.md`.
-
-Depois identifique o workflow, o papel, a SPEC e a TASK ativos. Não inicie uma
-implementação sem escopo aprovado. As regras deste arquivo não substituem os
-contratos e padrões canônicos do repositório.
+Leia [AGENTS.md](AGENTS.md) e [PROJECT.md](PROJECT.md). Siga a [skill do Universal SDD](skills/universal-sdd/SKILL.md) no workflow adotado pelo projeto.

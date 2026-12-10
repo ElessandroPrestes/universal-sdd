@@ -13,12 +13,12 @@ de títulos ou links de ferramentas externas.
 ## Mantenha o contexto mínimo suficiente
 
 Coloque regras duráveis em padrões e conhecimento; deixe detalhes da mudança na
-SPEC. Duplicação cria divergência e aumenta o custo de revisão.
+especificação autorizada do modo. Duplicação cria divergência e aumenta o custo de revisão.
 
 ## Trabalhe proporcionalmente ao risco
 
 Uma correção editorial não exige o mesmo ritual de uma migração de dados. O
-workflow pode ser reduzido, mas requisitos, autoridade e evidências críticas não
+[modo de execução](workflows.md) pode ser escolhido pelo risco, mas requisitos, autoridade e evidências críticas não
 podem desaparecer.
 
 ## Faça mudanças pequenas e reversíveis

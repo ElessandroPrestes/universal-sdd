@@ -20,10 +20,11 @@ class ContextBudgetTests(unittest.TestCase):
         content = CONTEXT_BUDGET.read_text(encoding="utf-8")
         for phase in ("Discovery", "Architecture", "Implementation", "QA", "Review"):
             with self.subTest(phase=phase):
-                section = content.split(f"## {phase}\n", maxsplit=1)[1]
-                self.assertIn("**Must load:**", section)
-                self.assertIn("**May load:**", section)
-                self.assertIn("**Do not load:**", section)
+                row = [line for line in content.splitlines() if line.startswith(f"| {phase} |")]
+                self.assertEqual(len(row), 1)
+                cells = [cell.strip() for cell in row[0].strip("|").split("|")]
+                self.assertEqual(len(cells), 4)
+                self.assertTrue(all(cells))
 
     def test_project_index_and_knowledge_modules_support_selective_retrieval(self):
         self.assertLessEqual(len(PROJECT.read_text(encoding="utf-8").splitlines()), 75)
@@ -37,9 +38,10 @@ class ContextBudgetTests(unittest.TestCase):
 
     def test_agents_rule_restricts_knowledge_loading_to_referenced_modules(self):
         content = AGENTS.read_text(encoding="utf-8")
-        self.assertIn("somente a SPEC aprovada", content)
-        self.assertIn("módulos de `knowledge/` referenciados explicitamente pela SPEC", content)
-        self.assertIn("Não carregue\na base de conhecimento completa", content)
+        self.assertIn("docs/context-budget.md", content)
+        guide = CONTEXT_BUDGET.read_text(encoding="utf-8")
+        self.assertIn("Módulo citado pelo registro ativo ou por risco documentado", guide)
+        self.assertIn("Carregar toda a base", guide)
 
 
 if __name__ == "__main__":

@@ -6,12 +6,12 @@
 |---|---|
 | Produto | Universal SDD Framework (USF) |
 | Versão e status | Rascunho de desenvolvimento pré-1.0; em desenvolvimento ativo |
-| Runtime e dependências | Apenas documentação em Markdown; sem runtime ou dependências |
+| Runtime e dependências | Núcleo Markdown. Ferramentas opcionais usam Git e Python 3.10+; verificador YAML usa PyYAML |
 | Resultado principal | Requisitos aprovados tornam-se implementação rastreável e evidências de qualidade reprodutíveis |
 
 ## Hierarquia canônica
 
-1. Uma SPEC aprovada é a linha de base de aceitação para uma mudança ativa.
+1. A especificação autorizada conforme o modo é a linha de base de aceitação para uma mudança ativa.
 2. Este índice e seus módulos de estado do projeto vinculados registram o estado atual canônico.
 3. O conteúdo do repositório e as evidências de QA demonstram o comportamento entregue.
 4. Resolva divergências como defeito, mudança de escopo ou dívida de documentação.
@@ -36,6 +36,10 @@ Use `knowledge/INDEX.md` para selecionar um módulo. Não carregue todos os mód
 | Práticas normativas | `standards/` |
 | Registros de mudança | `specs/`, `tasks/`, `reviews/`, `adr/` |
 | Artefatos reutilizáveis | `templates/`, `knowledge/`, `profiles/`, `docs/` |
+
+## Política ativa deste repositório
+
+Fluxo adaptativo. O mantenedor autoriza produto, arquitetura, alterações normativas e releases. A concessão da SPEC-006 abrange implementação local das quatro etapas. Qualquer outra demanda requer autorização própria ou política prévia documentada. Use revisão independente para STANDARD e FULL. O repositório não concede acesso operacional a produção.
 
 ## Migração
 

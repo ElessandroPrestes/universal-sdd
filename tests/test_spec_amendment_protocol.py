@@ -11,25 +11,25 @@ CHANGE_REQUEST_TEMPLATE = ROOT / "templates" / "CHANGE_REQUEST_TEMPLATE.md"
 class SpecAmendmentProtocolTests(unittest.TestCase):
     def test_ids_guide_preserves_versioned_predecessors_and_approvals(self):
         content = IDS_GUIDE.read_text(encoding="utf-8")
-        self.assertIn("## SPEC amendment lifecycle", content)
+        self.assertIn("## Ciclo de vida da alteração de SPEC", content)
         self.assertIn("`SPEC-NNN-vN`", content)
-        self.assertIn("never overwrites the approved predecessor", content)
-        self.assertIn("new applicable human approval cycle", content)
+        self.assertIn("nunca sobrescreve o predecessor aprovado", content)
+        self.assertIn("novo ciclo de aprovação humana aplicável", content)
 
     def test_change_request_template_contains_both_explicit_paths(self):
         content = CHANGE_REQUEST_TEMPLATE.read_text(encoding="utf-8")
-        self.assertIn("## Lightweight clarification path", content)
-        self.assertIn("## Scope change path", content)
-        self.assertIn("Select exactly one path", content)
-        self.assertIn("Durable approval reference", content)
-        self.assertIn("New amended SPEC ID: SPEC-NNN-vN", content)
+        self.assertIn("## Caminho de esclarecimento leve", content)
+        self.assertIn("## Caminho de mudança de escopo", content)
+        self.assertIn("Selecione exatamente um caminho", content)
+        self.assertIn("Referência durável de aprovação", content)
+        self.assertIn("Novo ID de SPEC alterada: SPEC-NNN-vN", content)
 
     def test_quality_gate_blocks_ambiguous_or_material_changes(self):
         content = QUALITY_GATES.read_text(encoding="utf-8")
-        self.assertIn("## SPEC amendment classification", content)
-        self.assertIn("false or unknown", content)
-        self.assertIn("is a blocking gate", content)
-        self.assertIn("No agent may classify uncertainty as a clarification", content)
+        self.assertIn("## Classificação de alteração da SPEC", content)
+        self.assertIn("falsa ou desconhecida", content)
+        self.assertIn("é um portão de bloqueio", content)
+        self.assertIn("Nenhum agente pode classificar a incerteza como um esclarecimento", content)
 
 
 if __name__ == "__main__":

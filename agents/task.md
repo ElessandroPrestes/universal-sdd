@@ -20,4 +20,4 @@ Decompor uma SPEC aprovada em unidades executáveis, ordenadas e rastreáveis.
 
 ## Conclusão
 
-As tarefas baseadas em `templates/task.md` cobrem a SPEC sem lacunas ou expansão.
+As tarefas baseadas em `templates/TASK_TEMPLATE.md` cobrem a SPEC sem lacunas ou expansão.

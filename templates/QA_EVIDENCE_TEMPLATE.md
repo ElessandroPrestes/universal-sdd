@@ -13,6 +13,12 @@
 | Build / Commit | |
 | Ambiente | |
 
+Para executar a verificação mecanizada, use na tabela o vínculo do modo conforme
+[Verificação por atribuição](../workflows/verification.md). FAST usa `Mode`,
+`Source`, `Source-ID` e `Revision`. STANDARD acrescenta `Item`. FULL
+acrescenta `TASK`, `Task-File` e `Task-Revision`. Preserve os metadados SPEC e TASK dos registros
+legados. Cada arquivo cobre os critérios de sua atribuição.
+
 ## Configuração do ambiente
 
 - SO / Arquitetura:
@@ -24,7 +30,7 @@
 
 ## Evidência de critérios de aceitação
 
-Registre uma entrada YAML estruturada para cada critério de aceitação definido na SPEC.
+Registre uma entrada YAML estruturada para cada critério da atribuição na origem autorizada (ticket ou SPEC).
 Não deduza os resultados ou use texto livre (prosa) fora desses campos. Todo critério aplicável deve ser avaliado.
 
 ### AC-001 evidence

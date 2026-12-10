@@ -4,6 +4,10 @@
 
 Definir critérios de entrada e saída auditáveis para cada estágio. O perfil ativo pode adicionar verificações mais rígidas, mas não deve remover estes portões de base sem uma exceção aprovada.
 
+## Aplicação por modo
+
+Os cinco portões se aplicam conforme a fase e os riscos. No FAST o ticket autorizado fornece a especificação mínima e o plano curto. No STANDARD o item atribuído no plano da SPEC fornece a tarefa. Leia as exigências de SPEC e tarefa abaixo com essas representações. FULL e adoções legadas preservam os documentos separados. Registre a justificativa para atividades inaplicáveis. Segurança, privacidade, acessibilidade, QA-Verifier e independência aplicável acompanham a mudança em qualquer modo.
+
 ## Portão 1: Pronto para design (Ready for design)
 
 - O problema, os usuários afetados, o resultado, as restrições e os riscos estão registrados.

@@ -54,7 +54,7 @@ class TraceabilityGeneratorTests(unittest.TestCase):
             self.assertIn("TASK-042-01", matrix)
             self.assertIn("Add fixture", matrix)
             self.assertIn("qa.md", matrix)
-            self.assertIn("None detected", matrix)
+            self.assertIn("Nenhuma detectada", matrix)
 
     def test_hook_rejects_partial_or_malformed_trailers(self):
         cases = [

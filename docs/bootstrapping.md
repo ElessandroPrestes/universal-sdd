@@ -1,7 +1,7 @@
 # Bootstrapping de projetos
 
 Bootstrapping é a criação assistida do contexto inicial de um projeto existente.
-Até existir automação oficial, o processo é manual e revisado por pessoas.
+Pessoas validam o inventário inicial. Nas execuções seguintes use o [índice incremental e o checkpoint](context-budget.md) para conferir mudanças antes de repetir a investigação.
 
 ## Fase 1: inventário somente leitura
 

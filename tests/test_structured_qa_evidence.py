@@ -33,15 +33,15 @@ class StructuredQAEvidenceTests(unittest.TestCase):
 
     def test_verification_report_template_structures_comparison_and_gate_decision(self):
         content = VERIFICATION_REPORT_TEMPLATE.read_text(encoding="utf-8")
-        self.assertIn("## Comparison results", content)
-        self.assertIn("verified:", content)
-        self.assertIn("missing:", content)
-        self.assertIn("unmapped:", content)
-        self.assertIn("failed:", content)
-        self.assertIn("ambiguous:", content)
-        self.assertIn("## Unresolved findings", content)
-        self.assertIn("## Gate 3 decision", content)
-        self.assertIn("Gate status:", content)
+        self.assertIn("## Resultados da comparação", content)
+        self.assertIn("verified (verificado):", content)
+        self.assertIn("missing (ausente):", content)
+        self.assertIn("unmapped (não mapeado):", content)
+        self.assertIn("failed (falhou):", content)
+        self.assertIn("ambiguous (ambíguo):", content)
+        self.assertIn("## Descobertas não resolvidas", content)
+        self.assertIn("## Decisão do Portão 3", content)
+        self.assertIn("Status do Portão:", content)
 
     def test_verification_workflow_and_testing_standard_reference_evidence_contract(self):
         workflow = VERIFICATION_WORKFLOW.read_text(encoding="utf-8")

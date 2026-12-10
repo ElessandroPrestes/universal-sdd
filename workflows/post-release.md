@@ -1,0 +1,7 @@
+# Observação após release autorizado
+
+Preencha a seção de monitoramento do [plano de release](../templates/release-plan.md) antes da decisão de distribuição. Para cada sinal, registre fonte, unidade, população e volume mínimo, baseline comparável, limite, janela e responsável de plantão. Inclua regressões funcionais, erros por requisição, latência p95, disponibilidade e um resultado de domínio quando aplicável. Informe motivos de inaplicabilidade ou ausência de sinal.
+
+No início e no fim da janela, um operador autorizado coleta dados agregados ou usa integração de leitura do adotante. Compare versões com o mesmo tráfego e período relevante. Dados ausentes ou amostra insuficiente deixam a observação inconclusiva. Registre build, intervalo, amostra, valores, conclusão e link sanitizado no plano. Caso o limiar seja atingido, abra um incidente pelo canal autorizado e encaminhe ao responsável com horário e impacto. Deploy, mitigação e rollback exigem decisão operacional própria.
+
+**Simulação reproduzível.** No plano de uma versão fictícia fixe erros máximos de 1%, ao menos 1.000 requisições em 30 minutos e baseline de 4/1.000. Injete 20 erros em 1.000 requisições no registro de observação. O operador calcula 2%, registra regressão e encaminha incidente ao plantão. Repita com 10 requisições e registre amostra insuficiente. Este procedimento valida o contrato de resposta sem acessar produção.

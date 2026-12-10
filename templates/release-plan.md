@@ -41,3 +41,5 @@
 - Go / Go with accepted risk / No-go:
 - Aprovadores e timestamp:
 - Resultado, incidentes e follow-ups:
+
+Aplicar o [contrato pós-release](../workflows/post-release.md). Registrar fonte, unidade, amostra mínima e valor observado por sinal, janela efetiva, incidente e escalonamento.

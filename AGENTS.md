@@ -10,18 +10,18 @@ Antes de propor ou executar uma mudança:
 1. leia `PROJECT.md`;
 2. identifique o workflow ativo em `workflows/`;
 3. leia o contrato do papel ativo em `agents/`;
-4. localize a SPEC aprovada em `specs/`;
-5. localize a TASK atribuída em `tasks/`;
-6. consulte padrões, ADRs e conhecimento relacionados.
+4. localize o registro autorizado do modo ativo em [docs/workflows.md](docs/workflows.md);
+5. confira escopo, atribuição, critérios e gates antes de executar;
+6. consulte os padrões e ADRs aplicáveis.
 
-Na ausência de SPEC aprovada e TASK atribuída, não inicie implementação.
+No fluxo legado e no FULL, localize a SPEC aprovada e a TASK atribuída. No FAST, valide o ticket e sua autorização. No STANDARD, localize a SPEC e o item atribuído no plano consolidado. A [skill universal](skills/universal-sdd/SKILL.md) operacionaliza este contrato.
 
 ## Hierarquia de instruções
 
 Quando houver conflito, siga esta ordem:
 
 1. instruções humanas explícitas e atuais;
-2. SPEC aprovada da mudança;
+2. especificação autorizada da mudança, na forma exigida pelo modo;
 3. `PROJECT.md` e ADRs aceitos;
 4. workflow e perfil ativos;
 5. padrões do projeto;
@@ -68,9 +68,11 @@ Use `Refs:` nos artefatos para manter a cadeia entre as fontes de verdade.
 
 ## Orçamento de contexto
 
+Use agente único por padrão; delegação requer necessidade técnica demonstrada e orçamento conjunto, preservando a revisão independente aplicável. Siga os limites operacionais e a seleção proporcional de modelo em `docs/context-budget.md`. Sem acesso programático à franquia, conclua uma unidade delimitada, valide, atualize o checkpoint e encerre a execução.
+
 Carregue `docs/context-budget.md` e siga o pacote da fase ativa. Para trabalho
-ativo, carregue somente a SPEC aprovada, a TASK atribuída quando aplicável, e
-os módulos de `knowledge/` referenciados explicitamente pela SPEC. Não carregue
+ativo, use o registro autorizado do modo e a atribuição aplicável. Carregue
+os módulos de `knowledge/` referenciados explicitamente pelo registro ativo. Não carregue
 a base de conhecimento completa, nem use uma varredura ampla do repositório
 como substituto para recuperação seletiva. Registre uma exceção apenas quando
 um risco material exigir contexto adicional e indique o módulo e o motivo.

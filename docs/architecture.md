@@ -10,7 +10,7 @@ linguagem, fornecedor de IA ou ferramenta de gestão.
 | Estado | `PROJECT.md` | Descrever o projeto como ele existe agora |
 | Entrada | `AGENTS.md` e arquivos por IA | Orientar o início seguro de cada sessão |
 | Governança | `docs/` e `standards/` | Definir regras, qualidade e tomada de decisão |
-| Execução | `workflows/` e `agents/` | Definir sequência, responsáveis e limites |
+| Execução | `skills/`, `workflows/` e `agents/` | Definir sequência, responsáveis e limites |
 | Contexto | `knowledge/` e `adr/` | Preservar conhecimento e decisões duráveis |
 | Mudança | `specs/` e `tasks/` | Autorizar comportamento e decompor execução |
 | Evidência | `reviews/` e testes | Demonstrar conformidade e decidir release |
@@ -42,3 +42,5 @@ permanece independente de ferramenta.
 - **Auditabilidade:** decisões e evidências têm autor, data e revisão.
 - **Portabilidade:** o núcleo não depende de tecnologia específica.
 - **Proporcionalidade:** rigor aumenta com risco e impacto.
+
+A [ADR-001](../adr/ADR-001-execucao-adaptativa.md) descreve a adesão aos modos adaptativos, as ferramentas locais opcionais e os limites de autonomia.

@@ -1,0 +1,18 @@
+test_agents_rule_restricts_knowledge_loading_to_referenced_modules (test_context_budget.ContextBudgetTests.test_agents_rule_restricts_knowledge_loading_to_referenced_modules) ... ok
+test_context_budget_names_all_required_phases_and_boundaries (test_context_budget.ContextBudgetTests.test_context_budget_names_all_required_phases_and_boundaries) ... ok
+test_project_index_and_knowledge_modules_support_selective_retrieval (test_context_budget.ContextBudgetTests.test_project_index_and_knowledge_modules_support_selective_retrieval) ... ok
+test_budget_provenance_threshold_and_limits (test_context_runtime.ContextRuntimeTests.test_budget_provenance_threshold_and_limits) ... ok
+test_checkpoint_validates_evidence_and_repo (test_context_runtime.ContextRuntimeTests.test_checkpoint_validates_evidence_and_repo) ... ok
+test_incremental_and_clean_results_agree (test_context_runtime.ContextRuntimeTests.test_incremental_and_clean_results_agree) ... ok
+test_private_names_binary_and_symlinks_are_omitted (test_context_runtime.ContextRuntimeTests.test_private_names_binary_and_symlinks_are_omitted) ... ok
+test_rewritten_branch_and_invalid_cache_rebuild (test_context_runtime.ContextRuntimeTests.test_rewritten_branch_and_invalid_cache_rebuild) ... ok
+test_unchanged_reuses_index_without_reading_sources (test_context_runtime.ContextRuntimeTests.test_unchanged_reuses_index_without_reading_sources) ... ok
+test_each_operation_requests_checkpoint_at_eighty_percent (test_budget_execution.ExecutionBudgetTests.test_each_operation_requests_checkpoint_at_eighty_percent) ... ok
+test_incomplete_or_invalid_observations_are_rejected (test_budget_execution.ExecutionBudgetTests.test_incomplete_or_invalid_observations_are_rejected) ... ok
+test_quota_requires_review_with_twenty_percent_or_less_remaining (test_budget_execution.ExecutionBudgetTests.test_quota_requires_review_with_twenty_percent_or_less_remaining) ... ok
+test_unknown_quota_bounds_execution_even_with_measured_tokens (test_budget_execution.ExecutionBudgetTests.test_unknown_quota_bounds_execution_even_with_measured_tokens) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 6.955s
+
+OK
