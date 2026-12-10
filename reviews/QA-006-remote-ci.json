@@ -1,0 +1,87 @@
+{
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-10T22:49:50Z",
+    "event": "push",
+    "head_branch": "develop",
+    "head_sha": "5eee33ac5196b6237eac1f9d6f3100d9bbfba36c",
+    "html_url": "https://github.com/ElessandroPrestes/universal-sdd/actions/runs/48666346433",
+    "id": 48666346433,
+    "path": ".github/workflows/quality.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-10T22:50:08Z",
+    "workflow_id": 448703695
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "conclusion": "success",
+        "html_url": "https://github.com/ElessandroPrestes/universal-sdd/actions/runs/48666346433/job/149580404513",
+        "id": 149580404513,
+        "name": "quality",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python -m pip install PyYAML==6.0.2",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python -m unittest discover -s tests",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python scripts/check_repository.py",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python scripts/generate_traceability.py --output /tmp/traceability.md",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "total_count": 1
+  },
+  "verification": {
+    "exact_candidate_sha": "5eee33ac5196b6237eac1f9d6f3100d9bbfba36c",
+    "workflow_matches": true,
+    "required_steps_succeeded": true,
+    "source": "GitHub Actions run and jobs API, read-only queries",
+    "release_authorized": false
+  }
+}

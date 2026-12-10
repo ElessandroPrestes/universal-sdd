@@ -6,7 +6,7 @@ Spec-Driven, Agentic-First, Context-Aware, Token-Efficient, Resource-Aware e Qua
 
 **Pré-1.0 · desenvolvimento ativo · licença MIT.** O protocolo funciona em Markdown e pode ser adotado em qualquer linguagem, arquitetura ou ferramenta de IA.
 
-Entrega proposta: pré-release experimental **v0.1.0-alpha.1**, via GitHub Releases, após aprovação dos quality gates. [Prontidão e decisão de distribuição](reviews/RELEASE-006-readiness.md).
+Pré-release experimental **v0.1.0-alpha.1** · [GitHub Releases](https://github.com/ElessandroPrestes/universal-sdd/releases) · distribuição condicionada aos quality gates aprovados. [Prontidão e decisão de distribuição](reviews/RELEASE-006-readiness.md).
 
 ## Da demanda à entrega
 

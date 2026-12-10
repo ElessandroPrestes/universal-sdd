@@ -6,7 +6,9 @@ Semantic Versioning a partir da estabilização da API documental.
 
 ## [Não lançado]
 
-Conteúdo em preparação para a pré-release experimental proposta `v0.1.0-alpha.1`, via GitHub Releases, após aprovação dos quality gates.
+## [0.1.0-alpha.1]
+
+Pré-release experimental autorizada para GitHub Releases, condicionada aos quality gates aprovados. A versão estável 1.0 permanece futura.
 
 ### Adicionado
 

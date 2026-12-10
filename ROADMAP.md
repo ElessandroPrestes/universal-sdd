@@ -5,7 +5,7 @@ por meio da governança descrita em `docs/governance.md`.
 
 ## Disponível no desenvolvimento pré-1.0
 
-Entrega proposta: pré-release experimental `v0.1.0-alpha.1`, via GitHub Releases, após aprovação dos quality gates. O marco v1.0 permanece uma etapa futura de estabilização.
+Entrega experimental `v0.1.0-alpha.1`, via GitHub Releases, condicionada aos quality gates aprovados. O marco v1.0 permanece uma etapa futura de estabilização.
 
 Modos por risco, skill, automações locais e contrato de observação estão no repositório. Orçamentos e classificação são experimentais. O próximo passo é avaliar adoções representativas com os mesmos critérios de aceitação e registrar custos e regressões por entrega. Medição de provedor, PR remoto e monitoramento contínuo dependem de integrações futuras ou do adotante.
 

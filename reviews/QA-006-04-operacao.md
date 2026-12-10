@@ -10,7 +10,7 @@
 | Revision | ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429 |
 | TASK | TASK-006-04 |
 | Task-File | tasks/TASK-006-04-operacao.md |
-| Task-Revision | be9a7b24897194a35fbe171edfbba8fd2fe4aa47e059c29a830e41281c5b0b26 |
+| Task-Revision | 4097dcb73027a42bfcf19f05d4681805b9a135f3765458b7ae51b116150ca04e |
 | Build / Commit | 6d01d74 e alterações locais documentadas na develop |
 | Data de Execução | 2026-12-10 |
 | Responsável | Executor documental; revisão QA independente em andamento |
@@ -101,3 +101,11 @@ O candidato ed70f6d passou nos 36 testes locais. O [plano do Portão 4](RELEASE-
 ## Parecer de QA e entrega experimental consolidados
 
 Versão proposta v0.1.0-alpha.1, GitHub Releases após gates, conforme diretrizes atuais. O [plano do Portão 4](RELEASE-006-readiness.md) consolida o parecer específico No-go para distribuição: as evidências técnicas válidas são favoráveis, mas não há CI remoto para o candidato final nem autorização de publicação. Nenhum teste válido foi repetido ou nova aprovação independente atribuída ao executor. Há comandos preparados para as autorizações, sem execução de commit/push/tag/release.
+
+## Evidência remota posterior
+
+O [CI remoto](https://github.com/ElessandroPrestes/universal-sdd/actions/runs/48666346433) passou no SHA final 5eee33a após push autorizado. [Metadados/jobs conferidos](QA-006-remote-ci.json) comprovam sucesso dos checks esperados; testes locais válidos não foram repetidos. O [plano atualizado](RELEASE-006-readiness.md) mantém No-go de distribuição somente até decisão Go e autorização específica do mantenedor para tag/publicação.
+
+## Decisão de distribuição autorizada
+
+O mantenedor autorizou explicitamente Go, commit/push necessários, tag anotada e publicação experimental, condicionados aos quality gates. O [plano vigente](RELEASE-006-readiness.md) consolida parecer QA favorável, sem novo defeito ou alteração funcional. O novo candidato documental somente será distribuído após CI aprovado no SHA exato. [Notas de versão](RELEASE-006-notes.md) registram as capacidades implementadas e as limitações alpha.

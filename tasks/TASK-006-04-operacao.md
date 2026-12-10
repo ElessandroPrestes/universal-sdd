@@ -69,3 +69,16 @@ O plano reviews/RELEASE-006-readiness.md contém a evidência das consultas, par
 ## Autorização incremental de commit
 
 A instrução humana atual “commit aprovado” autoriza somente o commit local dos registros de prontidão da pré-release v0.1.0-alpha.1 na develop. Push, merge, tag e publicação permanecem sem autorização. O código/testes aprovados não mudaram; verificar integridade, referências, links e mensagem, sem repetir a suíte. Após o commit, atualizar o checkpoint com o novo HEAD e solicitar autorização própria de push para executar o CI no SHA final. O Portão 4 continua No-go para distribuição.
+
+## Push autorizado e evidência do CI remoto
+
+O mantenedor autorizou o push solicitado para CI. Executado somente HEAD para refs/heads/develop; remoto avançou de 2b4b698 para 5eee33a. Run 48666346433 do workflow quality.yml concluiu success no SHA exato 5eee33ac5196b6237eac1f9d6f3100d9bbfba36c, evento push e branch develop. Steps de instalação PyYAML pinada, testes, checker e matriz passaram. Metadados/jobs conferidos e salvos em reviews/QA-006-remote-ci.json; URL e parecer atual em reviews/RELEASE-006-readiness.md.
+
+Uma unidade delimitada de acompanhamento do CI, sem novos subagentes, pesquisa ou reexecução de testes locais, modelo herdado do cliente e franquia indisponível. Papel Release Agent, consolidação da evidência remota, até quinze chamadas e duas retentativas justificadas. A dependência técnica de CI está resolvida. A autorização recebida não cobre tag, merge, publicação ou novo commit/push dos registros de resultado. Portão 4 permanece No-go para distribuição por decisão/autorização final pendente. Próxima ação: o mantenedor decidir Go e autorizar explicitamente tag/publicação da pré-release experimental v0.1.0-alpha.1 no SHA validado. Atualizar checkpoint e encerrar a unidade.
+
+
+## Unidade de distribuição experimental autorizada
+
+Instrução humana atual autoriza expressamente Go do Portão 4 e distribuição v0.1.0-alpha.1, commits necessários, push correspondente na develop, tag anotada e GitHub pre-release, condicionados aos gates. Não autoriza merge na main, sobrescrita de tags, subagentes, Research ou expansão. O responsável humano aceita a entrega experimental sob as limitações alpha registradas e condiciona a execução aos critérios obrigatórios. Papel Release Agent, agente único, modelo herdado, franquia indisponível e uma unidade delimitada; orçamento até cinquenta chamadas e duas retentativas justificadas por operação de rede.
+
+QA consolidado favorável: testes válidos/revisões independentes e Code Review Approved permanecem íntegros; nenhum runtime/teste/workflow mudou desde o SHA aprovado. Há registros locais de CI/prontidão que devem integrar o candidato, exigindo commit documental e novo CI no SHA exato. Go fica eficaz apenas após esse sucesso, sem tag/publicação caso haja gate pendente. Tag/release inexistentes na conferência inicial. Notas reviews/RELEASE-006-notes.md derivam do changelog e evidências, com capacidades implementadas e limites reais. Não repetir testes locais; aguardar os runs disparados pelo workflow existente, inclusive tag se aplicável. Confirmar SHA da tag anotada, pre-release e URL antes do checkpoint final. Não marcar observação de adoções reais como concluída.

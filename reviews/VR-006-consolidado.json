@@ -103,9 +103,9 @@
     {
       "task": "TASK-006-04",
       "task_file": "tasks/TASK-006-04-operacao.md",
-      "task_sha256": "be9a7b24897194a35fbe171edfbba8fd2fe4aa47e059c29a830e41281c5b0b26",
+      "task_sha256": "4097dcb73027a42bfcf19f05d4681805b9a135f3765458b7ae51b116150ca04e",
       "evidence": "reviews/QA-006-04-operacao.md",
-      "evidence_sha256": "09c985c4388da634a399f09c2abea12c48ec26eec59295a809ddfad7e72592b5",
+      "evidence_sha256": "6add864e217d3bb74a604da4b2c00e56159444fa9f65a3af4ffc6a81d6d04383",
       "report": {
         "gate": "pass",
         "source": "SPEC-006",
@@ -120,7 +120,7 @@
   "independent_delta_review": "completed_for_evidence_and_coverage",
   "global_gate_3": "ready_for_code_review_after_independent_recheck",
   "code_review": "approved",
-  "release": "not_authorized",
+  "release": "authorized_conditioned_on_quality_gates",
   "limits": [
     "Independent review compared current records to locally recorded authorizations; no external signature or immutable hash approval was certified.",
     "Four passing structural assignments and independent evidence review do not grant all behavioral, security or human gates.",
@@ -128,7 +128,9 @@
     "Historical CODE-01 rejection is superseded by independent recheck of the hashed delta. Code Review approval does not grant Gate 4, Gate 5 or release authorization.",
     "Nine impacted tests were rerun after the runtime correction, including independently; unaffected context, routing, budget and metrics results were reused.",
     "Full 36-test local suite passed on ed70f6d; this does not demonstrate remote CI or the exact pinned CI environment. Gate 4 remains No-go for distribution.",
-    "Current Gate 4 unit reuses valid tests without reruns; only release documentation changed. New subagents and Git/GitHub mutations were explicitly prohibited and not used."
+    "The prior version/QA-consolidation unit did not use subagents or Git/GitHub mutations. The subsequent explicitly authorized push and its CI result are recorded separately.",
+    "CI success for final candidate 5eee33a resolves the historical remote-CI blocker. Push approval does not authorize tag, release, merge, or a new commit/push of result records.",
+    "Prior No-go states are historical. Explicit distribution authorization was subsequently received; Go is effective only after CI succeeds on the exact new publication commit."
   ],
   "independent_review": {
     "path": "reviews/REVIEW-006-adaptativa.md",
@@ -157,7 +159,7 @@
       "tests/test_verify_evidence.py": "f4632c325de6f18ca4c596807731a1ec82747566e4573371561a93b6a034a59b"
     }
   },
-  "next_action": "After the authorized readiness commit, obtain explicit push authorization to run CI for the new HEAD; tag and publication require separate authorization after gates.",
+  "next_action": "Commit readiness and notes; push develop; require success on exact final SHA; create non-overwriting annotated tag and publish experimental prerelease only after gates.",
   "current_fix": {
     "log": "reviews/QA-006-03-exact-refs.txt",
     "tests": 9,
@@ -173,11 +175,11 @@
     "independent_seconds": 6.574
   },
   "candidate_commit": "ed70f6d7247f5da534280fc75414c507be082507",
-  "gate_4": "no_go_for_distribution",
+  "gate_4": "go_authorized_conditioned_on_final_commit_ci",
   "gate_5": "not_started",
   "release_readiness": {
     "report": "reviews/RELEASE-006-readiness.md",
-    "sha256": "0706131ebee6e68b524f89de101e5ae9af5515bc5f0dcd8c9bdca12f52d1357d",
+    "sha256": "b32c5db427998d5a84c91c16486d1513e12efc6cbbbe259e69845e3896a3adeb",
     "local_suite": {
       "tests": 36,
       "seconds": 16.889,
@@ -190,13 +192,13 @@
       "pyyaml": "6.0.1",
       "git": "2.43.0"
     },
-    "remote_ci": "active_workflow_no_run_for_candidate_push_required",
+    "remote_ci": "success_for_exact_final_candidate",
     "ci_environment": {
       "python": "3.11",
       "pyyaml": "6.0.2"
     },
-    "release_authority": "readiness_commit_authorized_only_push_tag_merge_publication_not_authorized",
-    "qa_recommendation": "no_go_for_distribution_consolidated_from_valid_evidence",
+    "release_authority": "explicit_maintainer_authorization_for_required_commits_develop_push_annotated_tag_and_prerelease_conditioned_on_quality_gates",
+    "qa_recommendation": "favorable_for_experimental_distribution_conditioned_on_final_ci",
     "remote_evidence": {
       "queried_on": "2026-12-10",
       "workflow_id": 448703695,
@@ -213,6 +215,14 @@
       ],
       "workflow_dispatch": false,
       "contents_permission": "read"
+    },
+    "remote_ci_evidence": {
+      "path": "reviews/QA-006-remote-ci.json",
+      "sha256": "b35404638ec21ab65b3c06c0e50fd8c5de97892da02c11e48d01a49dcecf6642",
+      "run_id": 48666346433,
+      "url": "https://github.com/ElessandroPrestes/universal-sdd/actions/runs/48666346433",
+      "head_sha": "5eee33ac5196b6237eac1f9d6f3100d9bbfba36c",
+      "conclusion": "success"
     }
   },
   "release_proposal": {
@@ -223,5 +233,11 @@
     "remote_tags_found": 0,
     "releases_found": 0,
     "version_status": "proposed_not_tagged"
+  },
+  "final_candidate_commit": "5eee33ac5196b6237eac1f9d6f3100d9bbfba36c",
+  "publication_candidate": "HEAD_of_this_authorized_readiness_commit_to_be_fixed_after_commit",
+  "release_notes": {
+    "path": "reviews/RELEASE-006-notes.md",
+    "sha256": "1bc88b5caf47ef201c552833329bf6de30dfd32d0ddeadb418f72cdcdcf4fb43"
   }
 }

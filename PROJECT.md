@@ -6,7 +6,7 @@
 |---|---|
 | Produto | Universal SDD Framework (USF) |
 | Versão e status | Rascunho de desenvolvimento pré-1.0; em desenvolvimento ativo |
-| Entrega proposta | Pré-release experimental `v0.1.0-alpha.1`, GitHub Releases; janela após aprovação dos quality gates; publicação ainda não autorizada |
+| Entrega autorizada | Pré-release experimental `v0.1.0-alpha.1`, GitHub Releases; publicação autorizada pelo mantenedor condicionada aos quality gates, sem promoção a 1.0 |
 | Runtime e dependências | Núcleo Markdown. Ferramentas opcionais usam Git e Python 3.10+; verificador YAML usa PyYAML |
 | Resultado principal | Requisitos aprovados tornam-se implementação rastreável e evidências de qualidade reprodutíveis |
 
