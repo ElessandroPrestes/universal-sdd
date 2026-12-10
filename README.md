@@ -6,6 +6,8 @@ Spec-Driven, Agentic-First, Context-Aware, Token-Efficient, Resource-Aware e Qua
 
 **Pré-1.0 · desenvolvimento ativo · licença MIT.** O protocolo funciona em Markdown e pode ser adotado em qualquer linguagem, arquitetura ou ferramenta de IA.
 
+Entrega proposta: pré-release experimental **v0.1.0-alpha.1**, via GitHub Releases, após aprovação dos quality gates. [Prontidão e decisão de distribuição](reviews/RELEASE-006-readiness.md).
+
 ## Da demanda à entrega
 
 Na assistência de IA, o desenvolvedor costuma escolher o contexto e conduzir cada operação. No Universal SDD, o agente recebe um resultado verificável, limites e autoridade para executar um plano. O desenvolvedor decide mudanças de escopo, riscos e aprovações. Um bug localizado pode caber em um ticket. Repetir a mesma informação em SPEC, TASK e conversas consome contexto e torna divergências mais difíceis de perceber.

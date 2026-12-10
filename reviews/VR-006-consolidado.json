@@ -103,9 +103,9 @@
     {
       "task": "TASK-006-04",
       "task_file": "tasks/TASK-006-04-operacao.md",
-      "task_sha256": "e2e05ee91ec88347089a82fe291674641653d2439709f6c5b25758c288fdac92",
+      "task_sha256": "be9a7b24897194a35fbe171edfbba8fd2fe4aa47e059c29a830e41281c5b0b26",
       "evidence": "reviews/QA-006-04-operacao.md",
-      "evidence_sha256": "851c1903128bf3a18fc6e59461c77525df1c2799e10d0bab05f1b19ec7c83b81",
+      "evidence_sha256": "09c985c4388da634a399f09c2abea12c48ec26eec59295a809ddfad7e72592b5",
       "report": {
         "gate": "pass",
         "source": "SPEC-006",
@@ -126,7 +126,9 @@
     "Four passing structural assignments and independent evidence review do not grant all behavioral, security or human gates.",
     "Global Code Review has not started; release, merge and push are not authorized by these records.",
     "Historical CODE-01 rejection is superseded by independent recheck of the hashed delta. Code Review approval does not grant Gate 4, Gate 5 or release authorization.",
-    "Nine impacted tests were rerun after the runtime correction, including independently; unaffected context, routing, budget and metrics results were reused."
+    "Nine impacted tests were rerun after the runtime correction, including independently; unaffected context, routing, budget and metrics results were reused.",
+    "Full 36-test local suite passed on ed70f6d; this does not demonstrate remote CI or the exact pinned CI environment. Gate 4 remains No-go for distribution.",
+    "Current Gate 4 unit reuses valid tests without reruns; only release documentation changed. New subagents and Git/GitHub mutations were explicitly prohibited and not used."
   ],
   "independent_review": {
     "path": "reviews/REVIEW-006-adaptativa.md",
@@ -155,7 +157,7 @@
       "tests/test_verify_evidence.py": "f4632c325de6f18ca4c596807731a1ec82747566e4573371561a93b6a034a59b"
     }
   },
-  "next_action": "Prepare the correction commit and assess Gate 4 with the responsible authority; release, push, merge and production remain unauthorized.",
+  "next_action": "After the authorized readiness commit, obtain explicit push authorization to run CI for the new HEAD; tag and publication require separate authorization after gates.",
   "current_fix": {
     "log": "reviews/QA-006-03-exact-refs.txt",
     "tests": 9,
@@ -169,5 +171,57 @@
     "independent_review": "approved",
     "independent_tests": 9,
     "independent_seconds": 6.574
+  },
+  "candidate_commit": "ed70f6d7247f5da534280fc75414c507be082507",
+  "gate_4": "no_go_for_distribution",
+  "gate_5": "not_started",
+  "release_readiness": {
+    "report": "reviews/RELEASE-006-readiness.md",
+    "sha256": "0706131ebee6e68b524f89de101e5ae9af5515bc5f0dcd8c9bdca12f52d1357d",
+    "local_suite": {
+      "tests": 36,
+      "seconds": 16.889,
+      "result": "pass",
+      "log": "reviews/QA-006-release-candidate.txt",
+      "sha256": "583ad8ecce126763aa9b16129944928848cb9235b7126fca1843aa28b91636e3"
+    },
+    "local_environment": {
+      "python": "3.12.3",
+      "pyyaml": "6.0.1",
+      "git": "2.43.0"
+    },
+    "remote_ci": "active_workflow_no_run_for_candidate_push_required",
+    "ci_environment": {
+      "python": "3.11",
+      "pyyaml": "6.0.2"
+    },
+    "release_authority": "readiness_commit_authorized_only_push_tag_merge_publication_not_authorized",
+    "qa_recommendation": "no_go_for_distribution_consolidated_from_valid_evidence",
+    "remote_evidence": {
+      "queried_on": "2026-12-10",
+      "workflow_id": 448703695,
+      "workflow_state": "active",
+      "remote_heads": {
+        "main": "2b4b69819f0f66f9df0b3e04e5ac5015c97e29b9",
+        "develop": "2b4b69819f0f66f9df0b3e04e5ac5015c97e29b9"
+      },
+      "workflow_blob_local_and_remote": "21ce27becfd76da062b9698aef3051aee9cde64c",
+      "candidate_runs": [],
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "workflow_dispatch": false,
+      "contents_permission": "read"
+    }
+  },
+  "release_proposal": {
+    "version": "v0.1.0-alpha.1",
+    "type": "experimental_prerelease",
+    "channel": "GitHub Releases",
+    "window": "after_quality_gates_approved",
+    "remote_tags_found": 0,
+    "releases_found": 0,
+    "version_status": "proposed_not_tagged"
   }
 }

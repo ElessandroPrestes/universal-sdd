@@ -6,6 +6,8 @@ Semantic Versioning a partir da estabilização da API documental.
 
 ## [Não lançado]
 
+Conteúdo em preparação para a pré-release experimental proposta `v0.1.0-alpha.1`, via GitHub Releases, após aprovação dos quality gates.
+
 ### Adicionado
 
 - Eficiência como requisito não funcional: agente único por padrão, modelo proporcional, execução por unidade sem franquia observável e avaliação local de limites operacionais e saldo informado no utilitário de orçamento.

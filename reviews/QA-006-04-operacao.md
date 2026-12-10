@@ -10,7 +10,7 @@
 | Revision | ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429 |
 | TASK | TASK-006-04 |
 | Task-File | tasks/TASK-006-04-operacao.md |
-| Task-Revision | e2e05ee91ec88347089a82fe291674641653d2439709f6c5b25758c288fdac92 |
+| Task-Revision | be9a7b24897194a35fbe171edfbba8fd2fe4aa47e059c29a830e41281c5b0b26 |
 | Build / Commit | 6d01d74 e alterações locais documentadas na develop |
 | Data de Execução | 2026-12-10 |
 | Responsável | Executor documental; revisão QA independente em andamento |
@@ -93,3 +93,11 @@ Esse procedimento valida a resposta documental em simulação. Coleta, abertura 
 ## Decisão local
 
 AC-009 dispõe de parecer QA independente Approved with remarks em [REVIEW-006](REVIEW-006-adaptativa.md). A comparação estrutural da atribuição pode passar; isso não encerra a TASK nem libera Code Review global. REV-02 foi tratado nos registros QA/VR e matriz. REV-01 permanece aberto por falta de evidência da TASK-006-01; REV-03 conserva o caráter histórico dos logs anteriores. Não há exceções, aprovação de release ou autoridade de hashes concedidas pelo executor.
+
+## Prontidão de entrega posterior
+
+O candidato ed70f6d passou nos 36 testes locais. O [plano do Portão 4](RELEASE-006-readiness.md) registra No-go para distribuição por pendências operacionais e de autorização, sem alterar os resultados anteriores dos critérios de implementação. A observação foi apenas simulada; não houve release.
+
+## Parecer de QA e entrega experimental consolidados
+
+Versão proposta v0.1.0-alpha.1, GitHub Releases após gates, conforme diretrizes atuais. O [plano do Portão 4](RELEASE-006-readiness.md) consolida o parecer específico No-go para distribuição: as evidências técnicas válidas são favoráveis, mas não há CI remoto para o candidato final nem autorização de publicação. Nenhum teste válido foi repetido ou nova aprovação independente atribuída ao executor. Há comandos preparados para as autorizações, sem execução de commit/push/tag/release.
