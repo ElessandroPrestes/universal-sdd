@@ -1,0 +1,139 @@
+{
+  "source": "specs/SPEC-006-evolucao-adaptativa.md",
+  "source_sha256": "ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429",
+  "date": "2026-12-10",
+  "branch": "develop",
+  "structural_gate": "pass",
+  "criteria_count": 10,
+  "coverage": {
+    "AC-001": [
+      "TASK-006-01",
+      "TASK-006-03"
+    ],
+    "AC-002": [
+      "TASK-006-01",
+      "TASK-006-03"
+    ],
+    "AC-003": [
+      "TASK-006-01"
+    ],
+    "AC-004": [
+      "TASK-006-02"
+    ],
+    "AC-005": [
+      "TASK-006-02"
+    ],
+    "AC-006": [
+      "TASK-006-02"
+    ],
+    "AC-007": [
+      "TASK-006-02"
+    ],
+    "AC-008": [
+      "TASK-006-01",
+      "TASK-006-03"
+    ],
+    "AC-009": [
+      "TASK-006-03",
+      "TASK-006-04"
+    ],
+    "AC-010": [
+      "TASK-006-03",
+      "TASK-006-04"
+    ]
+  },
+  "missing": [],
+  "unknown": [],
+  "assignments": [
+    {
+      "task": "TASK-006-01",
+      "task_file": "tasks/TASK-006-01-fundacao.md",
+      "task_sha256": "172df0c8d44475913ddd9930ce3aab1fc38a1bd445b89595ab6be5f0311c3640",
+      "evidence": "reviews/QA-006-01-fundacao.md",
+      "evidence_sha256": "ac23f8a9b5f1289fe8d748538c485a9d09d21aae2e2dcc46786b7443000656a0",
+      "report": {
+        "gate": "pass",
+        "source": "SPEC-006",
+        "revision": "ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429",
+        "criteria": {
+          "AC-001": "verified",
+          "AC-002": "verified",
+          "AC-003": "verified",
+          "AC-008": "verified"
+        }
+      }
+    },
+    {
+      "task": "TASK-006-02",
+      "task_file": "tasks/TASK-006-02-contexto.md",
+      "task_sha256": "2eb9f60e45b58b69f34b7e72e0bd132f084284addf0a5d304ccfbea9013a1755",
+      "evidence": "reviews/QA-006-02-contexto.md",
+      "evidence_sha256": "7e74fce23f0ed48977164521682b52f9bbf28d047bf20b77122cc9f57874fe85",
+      "report": {
+        "gate": "pass",
+        "source": "SPEC-006",
+        "revision": "ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429",
+        "criteria": {
+          "AC-004": "verified",
+          "AC-005": "verified",
+          "AC-006": "verified",
+          "AC-007": "verified"
+        }
+      }
+    },
+    {
+      "task": "TASK-006-03",
+      "task_file": "tasks/TASK-006-03-qualidade.md",
+      "task_sha256": "a4b8791d1432a4f3b23689c2230e7f0a7a1c8531081ec7410502782442caa3c9",
+      "evidence": "reviews/QA-006-03-qualidade.md",
+      "evidence_sha256": "eb917c411104d6d112d056c4559d42ae113874058f1a9f9c93df580b4e1036e6",
+      "report": {
+        "gate": "pass",
+        "source": "SPEC-006",
+        "revision": "ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429",
+        "criteria": {
+          "AC-001": "verified",
+          "AC-002": "verified",
+          "AC-008": "verified",
+          "AC-009": "verified",
+          "AC-010": "verified"
+        }
+      }
+    },
+    {
+      "task": "TASK-006-04",
+      "task_file": "tasks/TASK-006-04-operacao.md",
+      "task_sha256": "e2e05ee91ec88347089a82fe291674641653d2439709f6c5b25758c288fdac92",
+      "evidence": "reviews/QA-006-04-operacao.md",
+      "evidence_sha256": "851c1903128bf3a18fc6e59461c77525df1c2799e10d0bab05f1b19ec7c83b81",
+      "report": {
+        "gate": "pass",
+        "source": "SPEC-006",
+        "revision": "ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429",
+        "criteria": {
+          "AC-009": "verified",
+          "AC-010": "verified"
+        }
+      }
+    }
+  ],
+  "independent_delta_review": "completed_for_evidence_and_coverage",
+  "global_gate_3": "pending_owner_decision_on_remaining_controls",
+  "code_review": "not_started",
+  "release": "not_authorized",
+  "limits": [
+    "Independent review compared current records to locally recorded authorizations; no external signature or immutable hash approval was certified.",
+    "Four passing structural assignments and independent evidence review do not grant all behavioral, security or human gates.",
+    "Global Code Review has not started; release, merge and push are not authorized by these records.",
+    "Tests were not rerun in this documentation-only unit; five reviewed source hashes match."
+  ],
+  "independent_review": {
+    "path": "reviews/REVIEW-006-adaptativa.md",
+    "sha256": "ab9a4d01fcc23ff4872d6944fd725d0c384fb2ef03c42a3cbbec36185a4d78e5",
+    "findings": {
+      "REV-01": "closed_documentary_gap",
+      "REV-02": "closed_documentary_gap",
+      "REV-03": "historical_log_remark_retained"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source": "synthetic fixture, not production",
+  "build": "fixture-006-04",
+  "window": "30 minutes",
+  "baseline": {
+    "requests": 1000,
+    "errors": 4,
+    "error_percent": 0.4
+  },
+  "error_threshold_percent": 1,
+  "min_requests": 1000,
+  "owner": "Plantão fictício do exercício local",
+  "observations": [
+    {
+      "requests": 1000,
+      "errors": 20,
+      "observed_error_percent": 2.0,
+      "conclusion": "regression",
+      "incident": "SIM-006-04",
+      "escalation": "Registro local para plantão fictício; nenhuma mensagem externa"
+    },
+    {
+      "requests": 10,
+      "errors": 1,
+      "observed_error_percent": 10.0,
+      "conclusion": "inconclusive",
+      "incident": null,
+      "escalation": null
+    }
+  ],
+  "permissions": "No production access, deployment, rollback or external incident notification"
+}
