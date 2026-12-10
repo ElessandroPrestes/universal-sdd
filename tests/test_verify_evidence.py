@@ -109,6 +109,40 @@ class GateThreeTests(unittest.TestCase):
                                                   self.digest) + RESULT)
         self.verify(False)
 
+    def test_sensitive_data_escalation_requires_new_mode_and_full_evidence(self):
+        # Synthetic authorization fixture, not a production permission grant.
+        self.prepare("FAST")
+        self.verify(True)
+        assessment = self.root / "assessment.json"
+        change = {"kinds": ["local-fix"], "axes": dict.fromkeys(
+            ("impact", "complexity", "reversibility", "security", "contracts",
+             "data", "dependencies", "breadth", "uncertainty"), "low")}
+
+        def route(authorized_mode, expected_code):
+            assessment.write_text(json.dumps(change))
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/route_change.py"),
+                                     str(assessment), "--authorized-mode", authorized_mode],
+                                    cwd=self.root, text=True, capture_output=True)
+            self.assertEqual(result.returncode, expected_code, result.stderr)
+            return json.loads(result.stdout)
+
+        self.assertEqual(route("FAST", 0)["mode"], "FAST")
+        change["kinds"].append("sensitive-data")
+        change["axes"]["data"] = "high"
+        blocked = route("FAST", 1)
+        self.assertEqual(blocked["mode"], "FULL")
+        self.assertTrue(blocked["findings"])
+        # Even complete FULL evidence cannot raise an existing FAST authority.
+        self.prepare("FULL")
+        self.verify(True)
+        self.assertEqual(route("FAST", 1)["mode"], "FULL")
+        # Only an explicit new authorization removes the routing block.
+        self.assertEqual(route("FULL", 0)["findings"], [])
+        self.file.write_text(self.binding)
+        self.assertEqual(self.verify(False)["criteria"], {"AC-001": "missing"})
+        self.file.write_text(self.binding + RESULT)
+        self.verify(True)
+
     def test_invalid_bindings_and_records_block(self):
         self.prepare("STANDARD")
         original = self.file.read_text()
