@@ -1,0 +1,12 @@
+test_budget_checkpoint_compacted_record_and_expansion_preserve_gates (test_context_runtime.ContextRuntimeTests.test_budget_checkpoint_compacted_record_and_expansion_preserve_gates) ... ok
+test_budget_provenance_threshold_and_limits (test_context_runtime.ContextRuntimeTests.test_budget_provenance_threshold_and_limits) ... ok
+test_checkpoint_validates_evidence_and_repo (test_context_runtime.ContextRuntimeTests.test_checkpoint_validates_evidence_and_repo) ... ok
+test_incremental_and_clean_results_agree (test_context_runtime.ContextRuntimeTests.test_incremental_and_clean_results_agree) ... ok
+test_private_names_binary_and_symlinks_are_omitted (test_context_runtime.ContextRuntimeTests.test_private_names_binary_and_symlinks_are_omitted) ... ok
+test_rewritten_branch_and_invalid_cache_rebuild (test_context_runtime.ContextRuntimeTests.test_rewritten_branch_and_invalid_cache_rebuild) ... ok
+test_unchanged_reuses_index_without_reading_sources (test_context_runtime.ContextRuntimeTests.test_unchanged_reuses_index_without_reading_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.070s
+
+OK

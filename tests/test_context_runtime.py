@@ -129,3 +129,54 @@ class ContextRuntimeTests(unittest.TestCase):
         self.assertEqual(custom["action"], "checkpoint_and_review")
         budget("FAST", "--source", "unavailable", "--input", "10", code=2)
         budget("FAST", "--source", "measured", "--input", "10", "--output", "0", "--cache", "11", code=2)
+
+    def test_budget_checkpoint_compacted_record_and_expansion_preserve_gates(self):
+        # Synthetic executor fixture: compacts a session into the existing TASK,
+        # without claiming to invoke a provider's context-compaction API.
+        invariants = {
+            "objective": "Fixture: complete the assigned correction",
+            "scope": ["app/main.py"],
+            "criteria": ["AC-001"],
+            "restrictions": ["no production access", "no scope expansion"],
+            "pending_gates": ["QA-Verifier", "independent review"],
+        }
+        for source in ("measured", "estimated", "unavailable"):
+            with self.subTest(source=source):
+                usage_args = ["FAST", "--source", source]
+                if source != "unavailable":
+                    usage_args += ["--input", "22000", "--output", "2000",
+                                   "--cache", "700", "--reasoning", "600"]
+                report = self.run_tool("budget.py", *usage_args)
+                self.assertEqual(report["action"], "collect_usage" if source == "unavailable"
+                                 else "checkpoint_and_review")
+                self.write("qa/budget.json", json.dumps(report))
+                compacted = dict(invariants, usage=report, evidence=["qa/check.md", "qa/budget.json"],
+                                 expansion_request={"previous_limit": 30000, "requested_limit": 60000,
+                                                    "reason": "Fixture: finish remaining validation",
+                                                    "status": "requested"},
+                                 next_action="Review budget expansion; preserve pending gates")
+                # Only a bounded, sanitized record crosses the session boundary.
+                self.write("task.md", json.dumps(compacted))
+                self.run_tool("context.py", "checkpoint", "TASK-1", "--record", "task.md",
+                              "--evidence", "qa/check.md", "--evidence", "qa/budget.json",
+                              "--watch", "app/main.py")
+                del compacted, report
+                resumed = self.run_tool("context.py", "resume", "TASK-1")
+                self.assertTrue(resumed["valid"])
+                restored = json.loads((self.root / resumed["record"]).read_text())
+                for key, value in invariants.items():
+                    self.assertEqual(restored[key], value)
+                self.assertEqual(restored["usage"]["source"], source)
+                self.assertEqual(restored["expansion_request"]["status"], "requested")
+                expanded = self.run_tool("budget.py", *usage_args, "--limit", "60000")
+                self.assertEqual(expanded["counters"], restored["usage"]["counters"])
+                self.assertEqual(expanded["accumulated"], restored["usage"]["accumulated"])
+                self.assertEqual(expanded["task_budget"], 60000)
+                self.assertFalse(expanded["enforced"])
+                # A budget recommendation never edits or approves the TASK.
+                self.assertEqual(json.loads((self.root / "task.md").read_text()), restored)
+                self.assertTrue(self.run_tool("context.py", "resume", "TASK-1")["valid"])
+                restored["pending_gates"] = []
+                self.write("task.md", json.dumps(restored))
+                stale = self.run_tool("context.py", "resume", "TASK-1", code=1)
+                self.assertEqual(stale["changed_references"], ["task.md"])
