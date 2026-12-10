@@ -168,6 +168,46 @@ class GateThreeTests(unittest.TestCase):
             source.write("Mudança de requisito\n")
         self.verify(False)
 
+    def replace_full_task_refs(self, refs):
+        task = self.root / "tasks/TASK-042-01.md"
+        previous = self.task_args[-1]
+        task.write_text("| ID | TASK-042-01 |\n| Refs: | " + refs + " |\n")
+        digest = hashlib.sha256(task.read_bytes()).hexdigest()
+        self.task_args[-1] = digest
+        self.file.write_text(self.file.read_text().replace(previous, digest))
+
+    def test_full_rejects_malformed_reference_tokens(self):
+        for refs in ("SPEC-0420, AC-001", "SPEC-042, AC-0010",
+                     "SPEC-042suffix, AC-001", "SPEC-042, AC-001suffix",
+                     "XSPEC-042, AC-001", "SPEC-042, XAC-001",
+                     "SPEC-042, AC-001, AC-0010", "SPEC-042, AC-001-extra",
+                     "SPEC-042, AC-001_extra", "specs/SPEC-042.md, AC-001",
+                     "SPEC-042, AC-001.json"):
+            with self.subTest(refs=refs):
+                self.prepare("FULL")
+                # Rebind the synthetic approval to isolate exact ID resolution.
+                self.replace_full_task_refs(refs)
+                self.verify(False)
+
+    def test_full_preserves_exact_refs_and_amended_spec(self):
+        for refs in ("SPEC-042, AC-001, ADR-001", "SPEC: SPEC-042; AC: AC-001",
+                     "`SPEC-042`, `AC-001`"):
+            with self.subTest(refs=refs):
+                self.prepare("FULL")
+                self.replace_full_task_refs(refs)
+                self.verify(True)
+        self.prepare("FULL")
+        source = self.root / self.source
+        source.write_text(source.read_text().replace("| ID | SPEC-042 |", "| ID | SPEC-042-v2 |"))
+        previous = self.digest
+        self.digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        self.file.write_text(self.file.read_text().replace(previous, self.digest).replace(
+            "| Source-ID | SPEC-042 |", "| Source-ID | SPEC-042-v2 |"))
+        self.replace_full_task_refs("SPEC-042-v2, AC-001, ADR-001")
+        self.verify(True)
+        self.replace_full_task_refs("SPEC-042-v2extra, AC-001")
+        self.verify(False)
+
     def test_legacy_project_can_opt_in_and_return_with_history_intact(self):
         def git(*args):
             subprocess.run(["git", *args], check=True, cwd=self.root, capture_output=True)

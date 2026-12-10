@@ -117,11 +117,17 @@ def resolve(root, document, approved_digest, approved_task_digest=None):
             raise ContractError("revisão da TASK diverge da atribuição aprovada")
         task = task_bytes.decode("utf-8")
         task_id = field(task, "ID")
-        refs = field(task, "Refs:")
-        task_criteria = set(AC.findall(refs))
+        # Resolve complete reference tokens, never an ID prefix or a filename.
+        refs = re.findall(r"[^\s,;:`\[\]()<>]+", field(task, "Refs:"))
+        spec_refs = [ref for ref in refs if "SPEC-" in ref]
+        criterion_refs = [ref for ref in refs if "AC-" in ref]
+        if (any(not SPEC.fullmatch(ref) for ref in spec_refs)
+                or any(not AC.fullmatch(ref) for ref in criterion_refs)):
+            raise ContractError("referência de atribuição malformada")
+        task_criteria = set(criterion_refs)
         if (not SPEC.fullmatch(identity) or not TASK.fullmatch(task_id) or
                 task_id != field(document, "TASK") or task_id[5:8] != identity[5:8] or
-                SPEC.findall(refs) != [identity] or not task_criteria.issubset(criteria)):
+                spec_refs != [identity] or not task_criteria.issubset(criteria)):
             raise ContractError("TASK ou referências de atribuição divergentes")
         criteria = {k: criteria[k] for k in sorted(task_criteria)}
     else:

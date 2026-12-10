@@ -84,9 +84,9 @@
     {
       "task": "TASK-006-03",
       "task_file": "tasks/TASK-006-03-qualidade.md",
-      "task_sha256": "a4b8791d1432a4f3b23689c2230e7f0a7a1c8531081ec7410502782442caa3c9",
+      "task_sha256": "5448731cdd2208dd3d623c97421538cc0c6275e6f7322b5aabc3f5050462861f",
       "evidence": "reviews/QA-006-03-qualidade.md",
-      "evidence_sha256": "eb917c411104d6d112d056c4559d42ae113874058f1a9f9c93df580b4e1036e6",
+      "evidence_sha256": "89ae69533d6cfa71afc85d12187e2f40eeda422f9d0bfdb50a769804023d3334",
       "report": {
         "gate": "pass",
         "source": "SPEC-006",
@@ -118,14 +118,15 @@
     }
   ],
   "independent_delta_review": "completed_for_evidence_and_coverage",
-  "global_gate_3": "pending_owner_decision_on_remaining_controls",
-  "code_review": "not_started",
+  "global_gate_3": "ready_for_code_review_after_independent_recheck",
+  "code_review": "approved",
   "release": "not_authorized",
   "limits": [
     "Independent review compared current records to locally recorded authorizations; no external signature or immutable hash approval was certified.",
     "Four passing structural assignments and independent evidence review do not grant all behavioral, security or human gates.",
     "Global Code Review has not started; release, merge and push are not authorized by these records.",
-    "Tests were not rerun in this documentation-only unit; five reviewed source hashes match."
+    "Historical CODE-01 rejection is superseded by independent recheck of the hashed delta. Code Review approval does not grant Gate 4, Gate 5 or release authorization.",
+    "Nine impacted tests were rerun after the runtime correction, including independently; unaffected context, routing, budget and metrics results were reused."
   ],
   "independent_review": {
     "path": "reviews/REVIEW-006-adaptativa.md",
@@ -135,5 +136,38 @@
       "REV-02": "closed_documentary_gap",
       "REV-03": "historical_log_remark_retained"
     }
+  },
+  "code_review_report": {
+    "path": "reviews/REVIEW-006-code.md",
+    "sha256": "943b7b18503c1229946f50d7f054aa2f1130275d53da2b69de2096d18205aaa2",
+    "reviewed_commit": "bbfef0c",
+    "findings": {
+      "CODE-01": {
+        "severity": "S2",
+        "status": "closed_by_independent_recheck"
+      },
+      "CODE-02": {
+        "status": "closed_by_independent_recheck"
+      }
+    },
+    "reviewed_delta": {
+      "scripts/verify_evidence.py": "589ce0261f8b58a55b6809e109405e3bdb0941dc164bab919f93889fc95880fb",
+      "tests/test_verify_evidence.py": "f4632c325de6f18ca4c596807731a1ec82747566e4573371561a93b6a034a59b"
+    }
+  },
+  "next_action": "Prepare the correction commit and assess Gate 4 with the responsible authority; release, push, merge and production remain unauthorized.",
+  "current_fix": {
+    "log": "reviews/QA-006-03-exact-refs.txt",
+    "tests": 9,
+    "outcome": "pass",
+    "script_sha256": "589ce0261f8b58a55b6809e109405e3bdb0941dc164bab919f93889fc95880fb",
+    "tests_sha256": "f4632c325de6f18ca4c596807731a1ec82747566e4573371561a93b6a034a59b",
+    "changed_runtime": [
+      "scripts/verify_evidence.py"
+    ],
+    "integration_limit": "No provider or authorization-service integration introduced.",
+    "independent_review": "approved",
+    "independent_tests": 9,
+    "independent_seconds": 6.574
   }
 }

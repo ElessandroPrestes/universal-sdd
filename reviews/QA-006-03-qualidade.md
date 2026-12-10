@@ -10,7 +10,7 @@
 | Revision | ed5a5f9d565f9729e29abbc4c2e3e6f931f82013f10e8f1393dfe5df1501e429 |
 | TASK | TASK-006-03 |
 | Task-File | tasks/TASK-006-03-qualidade.md |
-| Task-Revision | a4b8791d1432a4f3b23689c2230e7f0a7a1c8531081ec7410502782442caa3c9 |
+| Task-Revision | 5448731cdd2208dd3d623c97421538cc0c6275e6f7322b5aabc3f5050462861f |
 | Build / Commit | 6d01d74; incremento local de teste e evidência na develop |
 | Data de Execução | 2026-12-10 |
 | Responsável | Agente executor em autoverificação QA; revisão independente pendente |
@@ -150,3 +150,15 @@ exception_ref: N/A
 ## Decisão local
 
 AC-009 dispõe de parecer QA independente Approved with remarks em [REVIEW-006](REVIEW-006-adaptativa.md). A comparação estrutural da atribuição pode passar; isso não encerra a TASK nem libera Code Review global. REV-02 foi tratado nos registros QA/VR e matriz. REV-01 permanece aberto por falta de evidência da TASK-006-01; REV-03 conserva o caráter histórico dos logs anteriores. Não há exceções, aprovação de release ou autoridade de hashes concedidas pelo executor.
+
+## Estado posterior ao Code Review
+
+CODE-01 S2 foi reproduzido em REVIEW-006-code.md: referências FULL malformadas são aceitas por prefixo. Os resultados acima são históricos dos casos exercitados e não cobrem esse caso. A entrega está bloqueada, sem exceção, até correção e nova revisão. O ajuste do digest acompanha somente esta atualização documental da TASK; não altera a atribuição ou os critérios.
+
+## Correção posterior de CODE-01
+
+A resolução passou a comparar tokens completos de SPEC/AC. O log [QA-006-03-exact-refs.txt](QA-006-03-exact-refs.txt) registra nove testes aprovados após a correção, incluindo onze variantes malformadas, SPEC emendada e referências canônicas. O teste negativo esperado anterior apresentou doze falhas de subtestes; o log diagnóstico temporário não é utilizado como evidência de aprovação. Esta atualização não apaga a rejeição histórica nem concede nova aprovação independente.
+
+## Resultado da reavaliação independente
+
+O adendo de [REVIEW-006-code](REVIEW-006-code.md) substitui a rejeição histórica por Code Review Approved para o delta revisado. CODE-01 e CODE-02 fechados; nove testes impactados executados independentemente, referências malformadas bloqueadas e cobertura conjunta 10/10 confirmada. Os dois hashes do delta foram conferidos pelo executor. Não houve aprovação de release, push, merge ou produção.

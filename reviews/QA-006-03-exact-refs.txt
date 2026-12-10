@@ -1,0 +1,16 @@
+test_changed_assignment_or_workflow_cannot_reduce_coverage (test_verify_evidence.GateThreeTests.test_changed_assignment_or_workflow_cannot_reduce_coverage) ... ok
+test_full_preserves_exact_refs_and_amended_spec (test_verify_evidence.GateThreeTests.test_full_preserves_exact_refs_and_amended_spec) ... ok
+test_full_rejects_malformed_reference_tokens (test_verify_evidence.GateThreeTests.test_full_rejects_malformed_reference_tokens) ... ok
+test_invalid_bindings_and_records_block (test_verify_evidence.GateThreeTests.test_invalid_bindings_and_records_block) ... ok
+test_legacy_project_can_opt_in_and_return_with_history_intact (test_verify_evidence.GateThreeTests.test_legacy_project_can_opt_in_and_return_with_history_intact) ... ok
+test_sensitive_data_escalation_requires_new_mode_and_full_evidence (test_verify_evidence.GateThreeTests.test_sensitive_data_escalation_requires_new_mode_and_full_evidence) ... ok
+test_ticket_and_assigned_item_require_complete_evidence (test_verify_evidence.GateThreeTests.test_ticket_and_assigned_item_require_complete_evidence) ... ok
+test_generates_links_commits_and_gaps (test_generate_traceability.TraceabilityGeneratorTests.test_generates_links_commits_and_gaps) ... ok
+test_hook_rejects_partial_or_malformed_trailers (test_generate_traceability.TraceabilityGeneratorTests.test_hook_rejects_partial_or_malformed_trailers) ... commit-msg: inclua exatamente um trailer Spec-Ref e um Task-Ref juntos.
+commit-msg: formato de SPEC inválido. Use Spec-Ref: SPEC-NNN ou SPEC-NNN-vN
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.347s
+
+OK

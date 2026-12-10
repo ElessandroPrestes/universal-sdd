@@ -25,3 +25,7 @@ Semantic Versioning a partir da estabilização da API documental.
 
 - Estado do projeto explicitado como pré-1.0 em desenvolvimento ativo.
 - Fluxo de entrega expandido com discovery, design, validação e evidências.
+
+### Corrigido
+
+- Verificação FULL rejeita referências SPEC/AC malformadas sem truncar identificadores ou inferir vínculos de nomes de arquivos; mantém referências canônicas e SPECs emendadas.
